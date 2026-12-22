@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState,useEffect } from "react";
 
 import type {
   FormEvent,
@@ -7,6 +7,7 @@ import type {
 import {
   FolderKanban,
   Plus,
+  Trash2
 } from "lucide-react";
 
 import PageHeader from "../components/shared/PageHeader";
@@ -23,11 +24,15 @@ type Project = {
   description: string;
 };
 
+
+
 // Reusable project card
 function ProjectCard({
-  project,
+  project:project,
+  onDelete
 }: {
   project: Project;
+  onDelete: (id: number) => void;
 }) {
 
   return (
@@ -51,8 +56,18 @@ function ProjectCard({
 
       <div className="project-card-footer">
         <span>Governance Project</span>
+        <Button
+          variant="danger"
+          size="sm"
+          onClick={() => onDelete(project.id)}
+        >
+          <Trash2 size={14} />
+          Delete
+        </Button>
+
         <span>#{project.id}</span>
       </div>
+
 
     </Card>
   );
@@ -61,7 +76,36 @@ function ProjectCard({
 function ProjectsPage() {
 
   // Stores all currently created projects
-  const [projects, setProjects] = useState<Project[]>([]);
+  const STORAGE_KEY = "sentinel.projects";
+
+    const [projects, setProjects] = useState<Project[]>(() => {
+
+    try {
+        const savedProjects = localStorage.getItem(STORAGE_KEY);
+
+        if (!savedProjects) {
+        return [];
+        }
+
+        const parsed: unknown = JSON.parse(savedProjects);
+
+        return Array.isArray(parsed)
+        ? parsed as Project[]
+        : [];
+
+    } catch {
+        return [];
+    }
+
+    });
+    useEffect(() => {
+
+  localStorage.setItem(
+    STORAGE_KEY,
+    JSON.stringify(projects)
+  );
+
+}, [projects]);
 
   // Stores the input values
   const [projectName, setProjectName] = useState("");
@@ -101,6 +145,23 @@ function ProjectsPage() {
     setProjectDescription("");
     setError("");
   }
+  function handleDeleteProject(projectId: number) {
+//uncommment this if you want an alert to confirm deletion of a project
+//   const confirmed = window.confirm(
+//     "Are you sure you want to delete this project?"
+//   );
+
+//   if (!confirmed) {
+//     return;
+//   }
+
+  setProjects((previousProjects) =>
+    previousProjects.filter(
+      (project) => project.id !== projectId
+    )
+  );
+
+}
 
   return (
     <div className="projects-page">
@@ -208,6 +269,7 @@ function ProjectsPage() {
               <ProjectCard
                 key={project.id}
                 project={project}
+                onDelete={handleDeleteProject}
               />
             ))}
 
@@ -221,4 +283,4 @@ function ProjectsPage() {
   );
 }
 
-export default ProjectsPage;
+export default ProjectsPage; 
