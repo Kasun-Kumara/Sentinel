@@ -1,0 +1,73 @@
+# =================================
+# NODE.JS / REACT / VITE
+# =================================
+
+node_modules/
+dist/
+build/
+coverage/
+
+.vite/
+*.tsbuildinfo
+
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# =================================
+# ENVIRONMENT VARIABLES / SECRETS
+# =================================
+
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# =================================
+# PYTHON
+# =================================
+
+__pycache__/
+*.py[cod]
+*$py.class
+
+.Python
+venv/
+.venv/
+env/
+ENV/
+
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+
+# =================================
+# NEXT.JS (FUTURE USE)
+# =================================
+
+.next/
+out/
+
+# =================================
+# IDE / EDITORS
+# =================================
+
+.idea/
+.vscode/*.log
+
+# =================================
+# OPERATING SYSTEM
+# =================================
+
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# =================================
+# LOGS / DATABASE TEMP FILES
+# =================================
+
+*.log
+*.sqlite3
+*.db-journal    
